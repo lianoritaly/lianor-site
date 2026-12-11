@@ -22,3 +22,30 @@
 @media(max-width:800px) {
  .cambridge-home .hero .editorial-photo { justify-self:center; }
 }
+
+/* Cambridge courses: description plus a compact scheduling and pricing card. */
+.cambridge-home .cambridge-course-detail {
+ display:grid;
+ grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+ gap:clamp(18px,3vw,36px);
+ align-items:start;
+}
+.cambridge-home .course-description,
+.cambridge-home .course-availability { min-width:0; }
+.cambridge-home .course-availability .course-date {
+ margin:0 0 12px;
+ font:400 clamp(1.25rem,1.65vw,1.55rem)/1.2 'DM Serif Display',Georgia,serif;
+}
+.cambridge-home .course-availability .course-price {
+ margin-top:18px;
+ color:var(--muted);
+}
+.cambridge-home .course-availability .course-price strong {
+ color:var(--ink);
+ font:400 clamp(1.7rem,2.25vw,2rem)/1.15 'DM Serif Display',Georgia,serif;
+}
+.cambridge-home .course-availability .course-price span { white-space:normal; }
+.cambridge-home .course-availability .actions { margin-top:18px; }
+@media(max-width:800px) {
+ .cambridge-home .cambridge-course-detail { grid-template-columns:minmax(0,1fr);gap:20px; }
+}
