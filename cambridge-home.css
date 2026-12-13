@@ -15,12 +15,17 @@
  .cambridge-home .hero-grid { grid-template-columns:1fr; }
 }
 
-/* Keep the supplied near-square photograph complete and at a natural size. */
-.cambridge-home .hero .editorial-photo { width:100%;max-width:440px;justify-self:end; }
+/* Reserve the same 4:3 frame before the randomized image loads. */
+.cambridge-home .hero .course-hero-photo {
+ width:100%;max-width:500px;aspect-ratio:4/3;position:relative;justify-self:end;
+}
+.cambridge-home .hero .course-hero-photo img {
+ display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
 .cambridge-home .course-inquiry { font-size:14px;line-height:1.4;padding:9px 16px; }
 .cambridge-home .course-inquiry:hover { background:var(--accent-2); }
 @media(max-width:800px) {
- .cambridge-home .hero .editorial-photo { justify-self:center; }
+ .cambridge-home .hero .course-hero-photo { justify-self:center; }
 }
 
 /* Cambridge courses: description plus a compact scheduling and pricing card. */

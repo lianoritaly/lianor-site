@@ -26,13 +26,11 @@ La scena mostra un’interazione tra persone, collegandosi direttamente alle con
 
 Foto locali con bordi e ombre del componente della foto di Giulia. Proporzioni originali senza tagli: Results e Hospitality orizzontali. Nessuna didascalia visibile sotto queste due immagini; fonti e crediti restano qui. La didascalia identificativa di Giulia resta invariata.
 
-## Homepage Cambridge
+## Homepage corsi di inglese
 
-- File utilizzato: assets/cambridge-online-stock.jpg.
-- Origine: foto stock fornita dall’utente nella cartella Website 5.
-- Nome del file originale: istockphoto-1074647448-612x612.jpg.
-- Soggetto: uomo con auricolari in videochiamata davanti al portatile, in un ambiente domestico.
-- Dimensioni: 449 × 408 pixel. Stesso file nelle homepage italiana e inglese, con inquadratura completa e proporzioni originali.
+- File: 18 fotografie in `assets/course-hero/`, fornite da Lianor.
+- Visualizzazione: una foto per caricamento, ritagliata nel riquadro 4:3 delle homepage italiana e inglese.
+- La foto 12 è usata anche per le anteprime dei link e in assenza di JavaScript.
 
 ## Riferimento per il DELTA
 
