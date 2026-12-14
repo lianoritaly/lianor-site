@@ -15,7 +15,6 @@
     {"file":"09-elegant-girl-studying-english.webp","it":"Una donna saluta durante una videochiamata serale","en":"A woman waves during an evening video call","focus":"64% 50%"},
     {"file":"10-gray-shirt-boy-preparing-for-cambridge-exams.webp","it":"Uno studente legge un libro accanto al portatile","en":"A student reads a book beside his laptop","focus":"42% 50%"},
     {"file":"11-green-sweater-girl-videocalling-preparing-for-the-b2-first.webp","it":"Una donna con gli auricolari studia a un tavolo","en":"A woman wearing earbuds studies at a table"},
-    {"file":"12-light-blue-shirt-boy-studying-english.jpg","it":"Un uomo con le cuffie saluta durante una lezione online","en":"A man wearing headphones waves during an online lesson","focus":"60% 50%"},
     {"file":"13-man-studying-english-in-bed.webp","it":"Un uomo studia con un libro e un portatile sul letto","en":"A man studies with a book and a laptop on his bed","focus":"40% 50%"},
     {"file":"14-olive-sweater-girl-studying-english-at-home-on-the-couch.webp","it":"Una donna prende appunti sul divano","en":"A woman takes notes on her sofa","focus":"62% 50%"},
     {"file":"15-university-student-girl-studying-english.webp","it":"Una studentessa con le cuffie segue una lezione da casa","en":"A student wearing headphones takes a lesson from home"},
@@ -23,7 +22,7 @@
     {"file":"17-white-aesthetic-girl-preparing-for-the-c2-proficiency.webp","it":"Una donna usa un portatile e un quaderno a casa","en":"A woman uses a laptop and notebook at home","focus":"60% 50%"},
     {"file":"18-young-girl-learning-english-at-home-relaxing.webp","it":"Una studentessa con le cuffie scrive accanto al portatile","en":"A student wearing headphones writes beside her laptop"}
   ];
-  const fallback = photos.find(photo => photo.file === "12-light-blue-shirt-boy-studying-english.jpg");
+  const fallback = photos[0];
   const language = document.documentElement.lang === 'it' ? 'it' : 'en';
   const directory = new URL('assets/course-hero/', document.currentScript.src);
   const key = 'lianor.courseHero.lastPhoto';

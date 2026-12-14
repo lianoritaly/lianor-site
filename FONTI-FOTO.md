@@ -28,9 +28,9 @@ Foto locali con bordi e ombre del componente della foto di Giulia. Proporzioni o
 
 ## Homepage corsi di inglese
 
-- File: 18 fotografie in `assets/course-hero/`, fornite da Lianor.
+- File: 17 fotografie in `assets/course-hero/`, fornite da Lianor.
 - Visualizzazione: una foto per caricamento, ritagliata nel riquadro 4:3 delle homepage italiana e inglese.
-- La foto 12 è usata anche per le anteprime dei link e in assenza di JavaScript.
+- La foto 17 è usata per le anteprime dei link. La foto 01 è l’immagine di riserva in assenza di JavaScript.
 
 ## Riferimento per il DELTA
 
