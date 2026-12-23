@@ -37,41 +37,29 @@
 }
 .cambridge-home .course-description,
 .cambridge-home .course-availability { min-width:0; }
-.cambridge-home .course-availability .course-date {
- margin:0 0 12px;
- font:400 clamp(1.25rem,1.65vw,1.55rem)/1.2 'DM Serif Display',Georgia,serif;
-}
-.cambridge-home .course-availability .course-price {
- margin-top:18px;
- color:var(--muted);
-}
-.cambridge-home .course-availability .course-price strong {
- color:var(--ink);
- font:400 clamp(1.7rem,2.25vw,2rem)/1.15 'DM Serif Display',Georgia,serif;
-}
-.cambridge-home .course-availability .course-price span { white-space:normal; }
+.cambridge-home .placement-test-link { color:var(--accent);text-decoration:underline;text-underline-offset:.18em; }
 .cambridge-home .course-availability .actions { margin-top:18px; }
 @media(max-width:800px) {
  .cambridge-home .cambridge-course-detail { grid-template-columns:minmax(0,1fr);gap:20px; }
 }
 
-/* IELTS details are collapsed until the course is selected. */
-.cambridge-home .ielts-course { --ielts-padding:clamp(16px,2.4vw,24px);padding:0; }
-.cambridge-home .ielts-summary {
+/* Collapsible course cards on the English-course homepages. */
+.cambridge-home .course-disclosure { --course-padding:clamp(16px,2.4vw,24px);padding:0; }
+.cambridge-home .course-summary {
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:16px;
- padding:var(--ielts-padding);
+ padding:var(--course-padding);
  border-radius:inherit;
  list-style:none;
  cursor:pointer;
 }
-.cambridge-home .ielts-summary::-webkit-details-marker { display:none; }
-.cambridge-home .ielts-summary:focus-visible { outline-offset:-4px; }
-.cambridge-home .ielts-summary h3 { margin:0; }
-.cambridge-home .ielts-summary .eyebrow { display:block;margin-bottom:6px;font-family:'DM Sans',system-ui,sans-serif; }
-.cambridge-home .ielts-summary::after {
+.cambridge-home .course-summary::-webkit-details-marker { display:none; }
+.cambridge-home .course-summary:focus-visible { outline-offset:-4px; }
+.cambridge-home .course-summary h3 { margin:0; }
+.cambridge-home .course-summary .eyebrow { display:block;margin-bottom:6px;font-family:'DM Sans',system-ui,sans-serif; }
+.cambridge-home .course-summary::after {
  content:'';
  flex:0 0 11px;
  height:11px;
@@ -82,6 +70,38 @@
  transform:translateY(-2px) rotate(45deg);
  transition:transform 300ms cubic-bezier(.22,.61,.36,1);
 }
-.cambridge-home .ielts-course[open]:not(.is-collapsing) .ielts-summary::after { transform:translateY(2px) rotate(225deg); }
-.cambridge-home .ielts-course-content { padding:0 var(--ielts-padding) var(--ielts-padding); }
-.cambridge-home .ielts-course-content > p { max-width:960px; }
+.cambridge-home .course-disclosure[open]:not(.is-collapsing) .course-summary::after { transform:translateY(2px) rotate(225deg); }
+.cambridge-home .course-disclosure-content { padding:0 var(--course-padding) var(--course-padding); }
+.cambridge-home .course-disclosure-content > p { max-width:960px; }
+
+.cambridge-home .cambridge-course > .course-summary { position:relative;display:block; }
+.cambridge-home .cambridge-summary-content {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,340px);
+ align-items:center;
+ gap:16px;
+ padding-inline-end:31px;
+}
+.cambridge-home .cambridge-course > .course-summary::after {
+ position:absolute;
+ right:calc(var(--course-padding) + 4px);
+ top:50%;
+ width:11px;
+ margin:-6px 0 0;
+}
+.cambridge-home .course-summary-meta {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) max-content;
+ gap:12px;
+ align-items:center;
+ font-family:'DM Sans',system-ui,sans-serif;
+}
+.cambridge-home .course-summary-date { color:var(--muted);font-size:clamp(.875rem,1.2vw,1rem);line-height:1.35; }
+.cambridge-home .course-summary-price { display:grid;justify-items:end;gap:3px;color:var(--muted);font-size:.875rem;line-height:1.2; }
+.cambridge-home .course-summary-price strong { color:var(--ink);font:400 clamp(1.48rem,2.2vw,1.9rem)/1.1 'DM Serif Display',Georgia,serif; }
+@media(max-width:700px) {
+ .cambridge-home .cambridge-summary-content { grid-template-columns:minmax(0,1fr);gap:12px;padding-inline-end:0; }
+ .cambridge-home .course-summary-title { padding-inline-end:31px; }
+ .cambridge-home .cambridge-course > .course-summary::after { top:calc(var(--course-padding) + 24px); }
+ .cambridge-home .course-summary-meta { border-top:1px solid var(--line);padding-top:10px; }
+}

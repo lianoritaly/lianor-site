@@ -57,49 +57,56 @@ document.querySelectorAll('.language-link').forEach(link => link.addEventListene
   }
 }));
 
-const ieltsCourse = document.querySelector('details#ielts');
-if (ieltsCourse) {
-  const summary = ieltsCourse.querySelector('summary');
+const courseDisclosures = document.querySelectorAll('.cambridge-home details.course-disclosure[id]');
+if (courseDisclosures.length) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let animation;
+  const openCourses = new Map();
 
-  function finishIeltsTransition(open) {
-    ieltsCourse.open = open;
-    ieltsCourse.classList.remove('is-collapsing');
-    animation?.cancel();
-    animation = undefined;
-    updateHeader();
-  }
+  courseDisclosures.forEach(course => {
+    const summary = course.querySelector('summary');
+    let animation;
 
-  function toggleIeltsCourse() {
-    const open = !ieltsCourse.open || ieltsCourse.classList.contains('is-collapsing');
-    if (reducedMotion.matches || !ieltsCourse.animate) {
-      finishIeltsTransition(open);
-      return;
+    function finishTransition(open) {
+      course.open = open;
+      course.classList.remove('is-collapsing');
+      animation?.cancel();
+      animation = undefined;
+      updateHeader();
     }
 
-    const startHeight = ieltsCourse.getBoundingClientRect().height;
-    animation?.cancel();
-    ieltsCourse.open = true;
-    const borders = ieltsCourse.offsetHeight - ieltsCourse.clientHeight;
-    const endHeight = open ? ieltsCourse.offsetHeight : summary.offsetHeight + borders;
-    ieltsCourse.classList.toggle('is-collapsing', !open);
-    animation = ieltsCourse.animate(
-      [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
-      { duration: 300, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both' }
-    );
-    animation.onfinish = () => finishIeltsTransition(open);
-  }
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      const open = !course.open || course.classList.contains('is-collapsing');
+      if (reducedMotion.matches || !course.animate) {
+        finishTransition(open);
+        return;
+      }
 
-  function openLinkedIeltsCourse() {
-    if (window.location.hash === '#ielts') finishIeltsTransition(true);
-  }
+      const startHeight = course.getBoundingClientRect().height;
+      animation?.cancel();
+      course.open = true;
+      const borders = course.offsetHeight - course.clientHeight;
+      const endHeight = open ? course.offsetHeight : summary.offsetHeight + borders;
+      course.classList.toggle('is-collapsing', !open);
+      animation = course.animate(
+        [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
+        { duration: 300, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both' }
+      );
+      animation.onfinish = () => finishTransition(open);
+    });
 
-  summary.addEventListener('click', event => {
-    event.preventDefault();
-    toggleIeltsCourse();
+    openCourses.set('#' + course.id, () => finishTransition(true));
   });
-  openLinkedIeltsCourse();
-  document.querySelector('#exams a[href="#ielts"]')?.addEventListener('click', () => finishIeltsTransition(true));
-  window.addEventListener('hashchange', openLinkedIeltsCourse);
+
+  document.querySelectorAll('#exams a[href^="#"]').forEach(link => {
+    const openCourse = openCourses.get(link.hash);
+    if (openCourse) link.addEventListener('click', openCourse);
+  });
+
+  function openLinkedCourse() {
+    openCourses.get(window.location.hash)?.();
+  }
+
+  openLinkedCourse();
+  window.addEventListener('hashchange', openLinkedCourse);
 }
