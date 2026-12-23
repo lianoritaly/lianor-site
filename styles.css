@@ -237,8 +237,7 @@ main { position:relative;isolation:isolate; }
 }
 
 .nav-dropdown > summary:hover,
-.nav-dropdown[open] > summary,
-.nav-dropdown.is-current > summary {
+.nav-dropdown[open] > summary {
   color: var(--white);
 }
 
