@@ -56,3 +56,50 @@ document.querySelectorAll('.language-link').forEach(link => link.addEventListene
     link.href = target.href;
   }
 }));
+
+const ieltsCourse = document.querySelector('details#ielts');
+if (ieltsCourse) {
+  const summary = ieltsCourse.querySelector('summary');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let animation;
+
+  function finishIeltsTransition(open) {
+    ieltsCourse.open = open;
+    ieltsCourse.classList.remove('is-collapsing');
+    animation?.cancel();
+    animation = undefined;
+    updateHeader();
+  }
+
+  function toggleIeltsCourse() {
+    const open = !ieltsCourse.open || ieltsCourse.classList.contains('is-collapsing');
+    if (reducedMotion.matches || !ieltsCourse.animate) {
+      finishIeltsTransition(open);
+      return;
+    }
+
+    const startHeight = ieltsCourse.getBoundingClientRect().height;
+    animation?.cancel();
+    ieltsCourse.open = true;
+    const borders = ieltsCourse.offsetHeight - ieltsCourse.clientHeight;
+    const endHeight = open ? ieltsCourse.offsetHeight : summary.offsetHeight + borders;
+    ieltsCourse.classList.toggle('is-collapsing', !open);
+    animation = ieltsCourse.animate(
+      [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
+      { duration: 300, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'both' }
+    );
+    animation.onfinish = () => finishIeltsTransition(open);
+  }
+
+  function openLinkedIeltsCourse() {
+    if (window.location.hash === '#ielts') finishIeltsTransition(true);
+  }
+
+  summary.addEventListener('click', event => {
+    event.preventDefault();
+    toggleIeltsCourse();
+  });
+  openLinkedIeltsCourse();
+  document.querySelector('#exams a[href="#ielts"]')?.addEventListener('click', () => finishIeltsTransition(true));
+  window.addEventListener('hashchange', openLinkedIeltsCourse);
+}
