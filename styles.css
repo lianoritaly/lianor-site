@@ -412,7 +412,27 @@ main { position:relative;isolation:isolate; }
 .email { display:inline-block;padding-bottom:6px;border-bottom:1px solid #ffffff66;font:400 clamp(1.5rem,2.55vw,2.5rem)/1.2 'DM Serif Display',Georgia,serif; }
 .email:hover { border-color:white; }
 .contact-side p { margin-top:14px;color:#d4dcec;font-size:13px; }
-.footer { padding:20px 0 24px;color:#d4dcec;background:var(--ink); }
+.footer { padding:20px 0 max(80px, calc(64px + env(safe-area-inset-bottom, 0px)));color:#d4dcec;background:var(--ink); }
+.whatsapp-link {
+ position:fixed;
+ right:max(16px, env(safe-area-inset-right, 0px));
+ bottom:max(16px, env(safe-area-inset-bottom, 0px));
+ z-index:900;
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ min-height:46px;
+ padding:8px 14px;
+ border:1px solid rgba(255,255,255,.32);
+ border-radius:999px;
+ background:#126c46;
+ color:#fff;
+ font:700 14px/1.2 var(--font-sans);
+ white-space:nowrap;
+ box-shadow:0 6px 20px rgba(7,27,52,.24);
+}
+.whatsapp-link:hover { background:#0e5939; }
+.whatsapp-link img { flex:none; }
 .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 28px;font-size:12px; }
 .footer p { color:inherit; }
 .footer-links { display:flex;flex-wrap:wrap;gap:16px; }
